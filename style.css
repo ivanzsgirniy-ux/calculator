@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background: #1e1e2f;
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+}
+
+.display {
+    background: #0a0a0f;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.2rem;
+    min-height: 28px;
+}
+
+.current-operand {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 600;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.current-operand::-webkit-scrollbar {
+    display: none;
+}
+
+/* Сетка: 4 колонки */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Базовый стиль кнопок */
+.btn {
+    padding: 20px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #2a2a3b;
+    color: white;
+}
+
+/* AC на 2 ячейки */
+.btn-ac-wide {
+    grid-column: span 2;
+}
+
+/* Ноль на 2 ячейки */
+.btn-zero-wide {
+    grid-column: span 2;
+}
+
+/* Равно */
+.btn-equals {
+    background: #28a745;
+}
+
+/* Удаление (⌫) */
+.btn-delete {
+    background: #6c757d;
+}
+
+.btn-delete:hover {
+    background: #5a6268;
+    transform: scale(0.97);
+}
+
+/* Цифры */
+.btn-number {
+    background: #2a2a3b;
+}
+
+.btn-number:hover {
+    background: #3a3a4f;
+    transform: scale(0.97);
+}
+
+/* Операторы - все оранжевые */
+.btn-operator {
+    background: #ff8c00;
+    color: white;
+}
+
+.btn-operator:hover {
+    background: #e07d00;
+    transform: scale(0.97);
+}
+
+/* AC красный */
+.btn-clear {
+    background: #dc3545;
+}
+
+.btn-clear:hover {
+    background: #c82333;
+    transform: scale(0.97);
+}
+
+.btn-equals:hover {
+    background: #218838;
+    transform: scale(0.97);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Адаптив */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 20px;
+    }
+    
+    .btn {
+        padding: 15px 0;
+        font-size: 1.2rem;
+    }
+    
+    .display {
+        padding: 15px;
+        min-height: 100px;
+    }
+    
+    .current-operand {
+        font-size: 2rem;
+    }
+}
+
+@keyframes press {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(0.95);
+    }
+}
+
+.btn-press {
+    animation: press 0.1s ease;
+}
